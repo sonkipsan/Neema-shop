@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="James Website Solution creates professional websites for businesses, companies and online stores.">
+  <title>James Website Solution | We Create Websites</title>
+  <style>
+    :root {
+      --navy: #0b1730;
+      --blue: #1769e0;
+      --gold: #f4b942;
+      --light: #f5f7fb;
+      --ink: #182238;
+      --muted: #65718a;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: auto; }
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 15px #0002;
+    }
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-size: 1.2rem; font-weight: 800; color: white; }
+    .brand span { color: var(--gold); }
+    nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    nav a { color: #e8eefc; font-size: .95rem; }
+    nav a:hover { color: var(--gold); }
+    .hero {
+      color: white;
+      background:
+        linear-gradient(115deg, rgba(7,19,43,.96), rgba(12,57,117,.88)),
+        radial-gradient(circle at 80% 20%, #3b82f6, transparent 38%);
+      padding: 90px 0 85px;
+    }
+    .hero-content { max-width: 760px; }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      font-size: .82rem;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.08; margin: 16px 0; }
+    .hero p { color: #e1e9f8; font-size: 1.12rem; max-width: 650px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      background: var(--gold);
+      color: #15213a;
+    }
+    .btn.secondary { background: transparent; color: white; border: 1px solid #ffffff90; }
+    section { padding: 70px 0; }
+    .section-heading { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 10px; color: var(--navy); }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .services { background: var(--light); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: white;
+      padding: 26px;
+      border-radius: 14px;
+      border: 1px solid #e6eaf2;
+      box-shadow: 0 8px 24px #13264a0a;
+    }
+    .icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 12px; background: #eaf1ff; color: var(--blue);
+      font-size: 1.45rem; margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 8px; color: var(--navy); }
+    .card p { color: var(--muted); margin: 0; }
+    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .about-panel {
+      min-height: 280px; border-radius: 18px; padding: 32px;
+      background: linear-gradient(140deg, #10254b, #1769e0);
+      color: white; display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-panel strong { color: var(--gold); font-size: 2rem; }
+    .about-copy h2 { color: var(--navy); font-size: 2.2rem; line-height: 1.2; }
+    .about-copy p { color: var(--muted); }
+    .steps { background: var(--light); }
+    .step-list { max-width: 760px; margin: auto; display: grid; gap: 14px; }
+    .step { display: flex; gap: 16px; align-items: flex-start; background: white; padding: 18px; border-radius: 12px; }
+    .number { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: white; font-weight: 800; }
+    .step h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .step p { margin: 0; color: var(--muted); }
+    .contact { background: var(--navy); color: white; text-align: center; }
+    .contact h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 12px; }
+    .contact p { color: #d8e2f3; max-width: 620px; margin: 0 auto 24px; }
+    footer { background: #071126; color: #b9c5d9; text-align: center; padding: 22px; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+      nav { gap: 13px; }
+      .hero { padding: 68px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .about-wrap { grid-template-columns: 1fr; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">JAMES <span>WEBSITE SOLUTION</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#process">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow">Your business deserves to be online</div>
+        <h1>We create websites that help your business grow.</h1>
+        <p>From business websites to company websites and online stores, we help turn your ideas into a professional online presence.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Start Your Website</a>
+          <a class="btn secondary" href="#services">Explore Our Services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <h2>What We Create</h2>
+          <p>Practical digital solutions to help customers find and learn about your business online.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">🌐</div>
+            <h3>Business Websites</h3>
+            <p>Give your business a professional online home where customers can discover your services and contact you.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🏢</div>
+            <h3>Company Websites</h3>
+            <p>Present your company, its work, experience and contact information in one clear place.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🛍️</div>
+            <h3>Online Stores</h3>
+            <p>Showcase your products online and make it easier for customers to enquire and place orders.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🎨</div>
+            <h3>Business Logos</h3>
+            <p>Build a recognisable look for your business with a clean, professional logo.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📱</div>
+            <h3>Mobile-Friendly Design</h3>
+            <p>Websites designed to look good and work smoothly on smartphones, tablets and computers.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📣</div>
+            <h3>Online Promotion</h3>
+            <p>Get help presenting your business online with useful digital content and promotional materials.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-wrap">
+        <div class="about-panel">
+          <strong>24/7</strong>
+          <h2>Your business can have an online presence day and night.</h2>
+          <p>Let customers learn about what you offer whenever they visit your website.</p>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">About James Website Solution</div>
+          <h2>We help bring your business into the digital world.</h2>
+          <p>James Website Solution creates clear, attractive and useful websites for small businesses, growing companies and entrepreneurs.</p>
+          <p>Whether you are starting a new business or improving an existing one, we can help you build a website that introduces your work to more people.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="process">
+      <div class="container">
+        <div class="section-heading">
+          <h2>How It Works</h2>
+          <p>Getting started is simple.</p>
+        </div>
+        <div class="step-list">
+          <div class="step"><div class="number">1</div><div><h3>Tell us about your business</h3><p>Share your business name, what you offer, photos and contact details.</p></div></div>
+          <div class="step"><div class="number">2</div><div><h3>We plan your website</h3><p>We organise your information and agree on the design and features.</p></div></div>
+          <div class="step"><div class="number">3</div><div><h3>We create and review</h3><p>We build the website and give you a chance to review it.</p></div></div>
+          <div class="step"><div class="number">4</div><div><h3>Publish your website</h3><p>Once approved and the domain and hosting arrangements are ready, your website can go live.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Ready to take your business online?</h2>
+        <p>Let's create a professional website for your business. Contact James Website Solution to get started.</p>
+        <!-- Replace the # below with your WhatsApp link, for example https://wa.me/2547XXXXXXXX -->
+        <a class="btn" href="https://wa.me/" target="_blank" rel="noopener">Contact Us on WhatsApp</a>
+        <p style="font-size:.85rem;margin-top:16px;">Update this button with your WhatsApp number before publishing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> James Website Solution. All rights reserved.
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
